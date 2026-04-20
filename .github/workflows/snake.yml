@@ -1,0 +1,30 @@
+name: Generate Nigel's Snake
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # Runs daily at midnight
+  workflow_dispatch: # Allows manual run
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Snake
+        uses: Platane/snk@v3
+        with:
+          # This pulls YOUR main account's data
+          github_user_name: nigelberewere 
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push to Nigel's Main Repo
+        uses: crazy-max/ghaction-github-pages@v3
+        with:
+          # Target your main profile repo
+          target_branch: output
+          build_dir: dist
+          repo: nigelberewere/nigelberewere
+        env:
+          # Use the PAT from the secret you created
+          GITHUB_TOKEN: ${{ secrets.NIGEL_PAT }}
